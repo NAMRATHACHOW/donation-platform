@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donation Platform - FEDF PS04</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* 🌈 Global Styles */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      color: #333;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3 {
+      text-align: center;
+      color: #0062ff;
+    }
+
+    .hidden { display: none; }
+
+    /* 🧾 Login Page */
+    .login-container {
+      max-width: 400px;
+      margin: 100px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 0.8s ease;
+    }
+
+    .login-container h1 {
+      color: #0072ff;
+    }
+
+    .login-container label {
+      display: block;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+      transition: 0.3s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #0062ff;
+      outline: none;
+    }
+
+    button {
+      background: linear-gradient(135deg, #00c6ff, #0072ff);
+      color: white;
+      font-weight: bold;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 20px;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #0072ff, #00c6ff);
+    }
+
+    /* 📊 Dashboard */
+    .dashboard {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      padding: 20px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .dashboard header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    .dashboard header button {
+      width: auto;
+      background: crimson;
+      padding: 8px 15px;
+    }
+
+    .description {
+      background: #e7f3ff;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+    }
+
+    .section {
+      margin-top: 25px;
+    }
+
+    .form-card {
+      background: linear-gradient(135deg, #89f7fe, #66a6ff);
+      padding: 20px;
+      border-radius: 15px;
+      color: white;
+      margin-bottom: 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .form-card:hover {
+      transform: scale(1.03);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #0072ff;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🌟 Login Page -->
+  <div id="loginPage" class="login-container">
+    <h1>Donation Platform</h1>
+    <p style="text-align:center;">Donate essentials to people in need 💖</p>
+
+    <label for="name">Name</label>
+    <input type="text" id="name" placeholder="Enter your name" />
+
+    <label for="role">Select Role</label>
+    <select id="role">
+      <option value="">-- Select Role --</option>
+      <option value="admin">Admin</option>
+      <option value="donor">Donor</option>
+      <option value="recipient">Recipient</option>
+      <option value="logistics">Logistics Coordinator</option>
+    </select>
+
+    <button onclick="login()">Login</button>
+  </div>
+
+  <!-- 👑 Admin Dashboard -->
+  <div id="adminDashboard" class="dashboard hidden">
+    <header>
+      <h2>👑 Admin Dashboard</h2>
+      <button onclick="logout()">Logout</button>
+    </header>
+    <div class="description">
+      Oversee platform operations, manage donation drives, and ensure transparency.
+    </div>
+
+    <div class="section">
+      <h3>Manage Donation Drives</h3>
+      <div class="form-card">
+        <label>New Drive Name</label>
+        <input type="text" id="driveName" placeholder="e.g., Flood Relief 2025" />
+        <button onclick="addDrive()">Create Drive</button>
+        <table id="driveTable">
+          <tr><th>Drive Name</th><th>Status</th></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 💝 Donor Dashboard -->
+  <div id="donorDashboard" class="dashboard hidden">
+    <header>
+      <h2>💝 Donor Dashboard</h2>
+      <button onclick="logout()">Logout</button>
+    </header>
+    <div class="description">
+      List items for donation, track donations, and participate in emergency drives.
+    </div>
+
+    <div class="section">
+      <h3>List a New Donation</h3>
+      <div class="form-card">
+        <label>Item Name</label>
+        <input type="text" id="donationItem" placeholder="e.g., Blankets" />
+        <label>Quantity</label>
+        <input type="number" id="donationQty" placeholder="e.g., 10" />
+        <button onclick="addDonation()">Submit Donation</button>
+        <table id="donationTable">
+          <tr><th>Item</th><th>Quantity</th></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🤲 Recipient Dashboard -->
+  <div id="recipientDashboard" class="dashboard hidden">
+    <header>
+      <h2>🤲 Recipient Dashboard</h2>
+      <button onclick="logout()">Logout</button>
+    </header>
+    <div class="description">
+      Request necessary items, track delivery, and provide feedback on donations.
+    </div>
+
+    <div class="section">
+      <h3>Request Items</h3>
+      <div class="form-card">
+        <label>Item Needed</label>
+        <input type="text" id="requestItem" placeholder="e.g., Food Packets" />
+        <label>Quantity</label>
+        <input type="number" id="requestQty" placeholder="e.g., 5" />
+        <button onclick="addRequest()">Send Request</button>
+        <table id="requestTable">
+          <tr><th>Item</th><th>Quantity</th></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🚚 Logistics Dashboard -->
+  <div id="logisticsDashboard" class="dashboard hidden">
+    <header>
+      <h2>🚚 Logistics Dashboard</h2>
+      <button onclick="logout()">Logout</button>
+    </header>
+    <div class="description">
+      Organize transportation, manage inventory, and ensure timely delivery.
+    </div>
+
+    <div class="section">
+      <h3>Manage Deliveries</h3>
+      <div class="form-card">
+        <label>Delivery Item</label>
+        <input type="text" id="deliveryItem" placeholder="e.g., Clothes" />
+        <label>Status</label>
+        <input type="text" id="deliveryStatus" placeholder="e.g., In Transit" />
+        <button onclick="addDelivery()">Update Delivery</button>
+        <table id="deliveryTable">
+          <tr><th>Item</th><th>Status</th></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 💻 JavaScript Logic -->
+  <script>
+    function login() {
+      const role = document.getElementById('role').value;
+      const loginPage = document.getElementById('loginPage');
+      loginPage.classList.add('hidden');
+
+      if (role === 'admin') document.getElementById('adminDashboard').classList.remove('hidden');
+      else if (role === 'donor') document.getElementById('donorDashboard').classList.remove('hidden');
+      else if (role === 'recipient') document.getElementById('recipientDashboard').classList.remove('hidden');
+      else if (role === 'logistics') document.getElementById('logisticsDashboard').classList.remove('hidden');
+      else {
+        alert("Please select a role!");
+        loginPage.classList.remove('hidden');
+      }
+    }
+
+    function logout() {
+      document.querySelectorAll('.dashboard').forEach(d => d.classList.add('hidden'));
+      document.getElementById('loginPage').classList.remove('hidden');
+    }
+
+    // Admin Functions
+    function addDrive() {
+      const driveName = document.getElementById('driveName').value.trim();
+      if (!driveName) return alert("Enter a drive name!");
+      const row = `<tr><td>${driveName}</td><td>Active</td></tr>`;
+      document.getElementById('driveTable').innerHTML += row;
+      document.getElementById('driveName').value = "";
+    }
+
+    // Donor Functions
+    function addDonation() {
+      const item = document.getElementById('donationItem').value.trim();
+      const qty = document.getElementById('donationQty').value.trim();
+      if (!item || !qty) return alert("Enter all donation details!");
+      const row = `<tr><td>${item}</td><td>${qty}</td></tr>`;
+      document.getElementById('donationTable').innerHTML += row;
+      document.getElementById('donationItem').value = "";
+      document.getElementById('donationQty').value = "";
+    }
+
+    // Recipient Functions
+    function addRequest() {
+      const item = document.getElementById('requestItem').value.trim();
+      const qty = document.getElementById('requestQty').value.trim();
+      if (!item || !qty) return alert("Enter all request details!");
+      const row = `<tr><td>${item}</td><td>${qty}</td></tr>`;
+      document.getElementById('requestTable').innerHTML += row;
+      document.getElementById('requestItem').value = "";
+      document.getElementById('requestQty').value = "";
+    }
+
+    // Logistics Functions
+    function addDelivery() {
+      const item = document.getElementById('deliveryItem').value.trim();
+      const status = document.getElementById('deliveryStatus').value.trim();
+      if (!item || !status) return alert("Enter delivery details!");
+      const row = `<tr><td>${item}</td><td>${status}</td></tr>`;
+      document.getElementById('deliveryTable').innerHTML += row;
+      document.getElementById('deliveryItem').value = "";
+      document.getElementById('deliveryStatus').value = "";
+    }
+  </script>
+</body>
+</html>
